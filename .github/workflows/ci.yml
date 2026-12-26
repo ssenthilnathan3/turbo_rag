@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+      - name: Install test tools
+        run: python -m pip install pytest ruff
+      - name: Check Python syntax
+        run: python -m compileall -q turbo_rag tests
+      - name: Lint dependency-light modules
+        run: ruff check turbo_rag/tasks.py turbo_rag/turbo_rag/indexing/text.py tests
+      - name: Test
+        run: python -m pytest
+
+  metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JSON metadata
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          for path in Path("turbo_rag").rglob("*.json"):
+              with path.open(encoding="utf-8") as file:
+                  json.load(file)
+              print(f"validated {path}")
+          PY

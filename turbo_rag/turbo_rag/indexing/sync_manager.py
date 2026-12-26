@@ -317,7 +317,7 @@ def rebuild_all_indexes():
 	if os.path.exists(path):
 		os.remove(path)
 		
-	index = load_index()
+	load_index()  # recreate an empty index file at the configured path
 	
 	app_indexes = frappe.get_all("TurboVec App Index", filters={"enabled": 1}, fields=["document_type"])
 	
