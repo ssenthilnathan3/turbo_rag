@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Turbo RAG Desk interface preview</title>
+  <desc id="desc">A Frappe Desk page showing a question, a sourced answer, and an input box.</desc>
+  <rect width="1200" height="720" fill="#f5f7fa"/>
+  <rect width="1200" height="58" fill="#ffffff" stroke="#dfe3e8"/>
+  <text x="32" y="37" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2937">Turbo RAG</text>
+  <rect x="1010" y="14" width="158" height="32" rx="6" fill="#2490ef"/>
+  <text x="1089" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#ffffff">Index settings</text>
+  <text x="150" y="112" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#1f2937">Ask your Frappe documents</text>
+  <text x="150" y="142" font-family="Arial, sans-serif" font-size="15" fill="#6b7280">Permission-aware answers with links to every source.</text>
+  <rect x="150" y="170" width="900" height="390" rx="12" fill="#ffffff" stroke="#dfe3e8"/>
+  <rect x="420" y="205" width="585" height="68" rx="10" fill="#dbeafe"/>
+  <text x="445" y="234" font-family="Arial, sans-serif" font-size="15" fill="#1f2937">Which customers have invoices overdue by more than 30 days?</text>
+  <rect x="195" y="300" width="720" height="176" rx="10" fill="#f3f4f6"/>
+  <text x="220" y="331" font-family="Arial, sans-serif" font-size="15" fill="#1f2937">Three customers have invoices overdue by more than 30 days.</text>
+  <text x="220" y="361" font-family="Arial, sans-serif" font-size="14" fill="#374151">Acme Ltd has the oldest unpaid invoice at 47 days [1].</text>
+  <line x1="220" y1="388" x2="885" y2="388" stroke="#d1d5db"/>
+  <text x="220" y="416" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#4b5563">Sources</text>
+  <text x="220" y="443" font-family="Arial, sans-serif" font-size="13" fill="#1677c8">[1] Sales Invoice: ACC-SINV-2026-00421</text>
+  <text x="220" y="466" font-family="Arial, sans-serif" font-size="13" fill="#1677c8">[2] Customer: Acme Ltd</text>
+  <rect x="150" y="580" width="760" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="175" y="618" font-family="Arial, sans-serif" font-size="15" fill="#9ca3af">What would you like to know?</text>
+  <rect x="930" y="580" width="120" height="64" rx="8" fill="#2490ef"/>
+  <text x="990" y="619" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Ask</text>
+</svg>

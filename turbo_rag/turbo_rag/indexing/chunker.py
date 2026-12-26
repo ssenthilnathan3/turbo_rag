@@ -4,40 +4,7 @@ import docx
 import pypdf
 import frappe
 
-def split_text(text, chunk_size=800, chunk_overlap=150):
-	if not text:
-		return []
-	text = text.replace('\r\n', '\n').replace('\r', '\n')
-	paragraphs = text.split('\n')
-	chunks = []
-	current_chunk = []
-	current_len = 0
-	
-	for para in paragraphs:
-		para = para.strip()
-		if not para:
-			continue
-		para_len = len(para)
-		if current_len + para_len > chunk_size and current_chunk:
-			chunks.append("\n".join(current_chunk))
-			overlap_len = 0
-			new_chunk = []
-			for p in reversed(current_chunk):
-				if overlap_len + len(p) <= chunk_overlap:
-					new_chunk.insert(0, p)
-					overlap_len += len(p)
-				else:
-					break
-			current_chunk = new_chunk
-			current_len = sum(len(p) for p in current_chunk)
-			
-		current_chunk.append(para)
-		current_len += para_len
-		
-	if current_chunk:
-		chunks.append("\n".join(current_chunk))
-		
-	return chunks
+from .text import split_text
 
 def get_document_text(doc, fields_to_index=None):
 	text_parts = []

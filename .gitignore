@@ -5,3 +5,4 @@
 tags
 turbo_rag/docs/current
 node_modules/
+__pycache__/

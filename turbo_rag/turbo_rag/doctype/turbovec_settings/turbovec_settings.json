@@ -14,6 +14,8 @@
     "embedding_dim",
     "scope_section",
     "allowed_apps",
+    "background_sync_section",
+    "enable_scheduled_sync",
     "index_section",
     "bit_width",
     "index_file_path",
@@ -69,13 +71,25 @@
       "fieldname": "allowed_apps",
       "fieldtype": "Small Text",
       "label": "Allowed Apps (comma-separated)",
-      "description": "Specify the list of Frappe apps allowed for ingestion (e.g. product_tracking, erpnext). If empty, all apps are allowed.",
-      "default": "product_tracking"
+      "description": "Specify the Frappe apps allowed for ingestion (for example, erpnext). If empty, all installed apps are allowed.",
+      "default": ""
+    },
+    {
+      "fieldname": "background_sync_section",
+      "fieldtype": "Section Break",
+      "label": "Background Synchronization"
+    },
+    {
+      "default": "1",
+      "description": "Incrementally synchronize enabled DocTypes every hour. Document updates are also queued immediately through Frappe hooks.",
+      "fieldname": "enable_scheduled_sync",
+      "fieldtype": "Check",
+      "label": "Enable Hourly Incremental Sync"
     },
     {
       "fieldname": "index_section",
       "fieldtype": "Section Break",
-      "label": "TurboVec Index Configuration"
+      "label": "Vector Index Configuration"
     },
     {
       "default": "4",

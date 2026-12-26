@@ -1,10 +1,9 @@
-from . import __version__ as app_version
 
 app_name = "turbo_rag"
 app_title = "Turbo Rag"
-app_publisher = ""
-app_description = "Turbo-fast RAG for Frappe using TurboVec"
-app_email = ""
+app_publisher = "Senthilnathan"
+app_description = "Lightweight, self-hosted semantic search and RAG for Frappe"
+app_email = "ssenthil1490@gmail.com"
 app_license = "MIT"
 
 # Includes in <head>
@@ -112,23 +111,11 @@ doc_events = {
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-#	"all": [
-#		"turbo_rag.tasks.all"
-#	],
-#	"daily": [
-#		"turbo_rag.tasks.daily"
-#	],
-#	"hourly": [
-#		"turbo_rag.tasks.hourly"
-#	],
-#	"weekly": [
-#		"turbo_rag.tasks.weekly"
-#	],
-#	"monthly": [
-#		"turbo_rag.tasks.monthly"
-#	],
-# }
+scheduler_events = {
+	"hourly": [
+		"turbo_rag.tasks.enqueue_incremental_sync",
+	],
+}
 
 # Testing
 # -------

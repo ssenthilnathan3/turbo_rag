@@ -1,0 +1,20 @@
+{
+  "content": null,
+  "creation": "2026-06-09 12:00:00.000000",
+  "docstatus": 0,
+  "doctype": "Page",
+  "icon": "octicon octicon-search",
+  "idx": 0,
+  "modified": "2026-12-26 12:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Turbo Rag",
+  "name": "turbo-rag",
+  "owner": "Administrator",
+  "page_name": "turbo-rag",
+  "roles": [],
+  "script": null,
+  "standard": "Yes",
+  "style": null,
+  "system_page": 0,
+  "title": "Turbo RAG"
+}

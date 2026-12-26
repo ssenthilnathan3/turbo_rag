@@ -5,7 +5,7 @@ import json
 import werkzeug.wrappers
 
 from .ollama_client import get_embeddings, chat_completion
-from .index_manager import load_index, rebuild_all_indexes, sync_doctype_index, sync_all_indexes
+from .index_manager import load_index, sync_doctype_index, sync_all_indexes
 
 @frappe.whitelist()
 def query_rag(query, top_k=None):
@@ -27,7 +27,7 @@ def query_rag(query, top_k=None):
 	except Exception as e:
 		frappe.log_error(f"Error embedding query: {str(e)}", "TurboVec RAG")
 		return {
-			"answer": f"Error generating embeddings for the query. Please verify that Ollama is running and the embedding model is loaded.",
+			"answer": "Error generating embeddings for the query. Please verify that Ollama is running and the embedding model is loaded.",
 			"sources": []
 		}
 		
@@ -173,12 +173,13 @@ def trigger_rebuild():
 	frappe.enqueue(
 		"turbo_rag.turbo_rag.index_manager.rebuild_all_indexes",
 		queue="long",
-		now=True
+		job_id="turbo-rag-rebuild",
+		enqueue_after_commit=True,
 	)
 	
 	return {
 		"status": "success",
-		"message": _("RAG indexes rebuild started successfully.")
+		"message": _("RAG index rebuild queued successfully.")
 	}
 
 
